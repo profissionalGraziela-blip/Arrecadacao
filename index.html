@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrecadação · Make-A-Wish Brasil</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--line:#e4e7ee;--accent:#5b4bdb;--ok:#12a36b}
+@media (prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1b1e29;--text:#eef0f6;--muted:#9aa3b5;--line:#2c3142;--accent:#8b7dff;--ok:#38d39f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+.total,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.total{margin-bottom:16px}.total .v{font-size:2.2rem;font-weight:700;color:var(--accent)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.big{font-size:1.6rem;font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.muted{color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Acompanhamento de arrecadação</h1>
+  <section class="total"><div class="muted">Total arrecadado</div><div class="v" id="total">…</div><div class="muted" id="meta"></div></section>
+  <section class="grid" id="grid"></section>
+  <p class="muted" id="status"></p>
+</main>
+<script>
+const brl = n => (n || 0).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+async function carregar() {
+  try {
+    const r = await fetch("data.json?t=" + Date.now());
+    const {campanhas} = await r.json();
+    let tot = 0, meta = 0, ultima = "";
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    campanhas.forEach(c => {
+      tot += c.arrecadado || 0; meta += c.meta || 0;
+      if ((c.atualizado || "") > ultima) ultima = c.atualizado;
+      const pct = c.meta ? Math.min(100, c.arrecadado / c.meta * 100) : 0;
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML = '<h2></h2><div class="big">' + brl(c.arrecadado) + '</div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="muted">' + pct.toFixed(0) + '% de ' + brl(c.meta) + '</div><p><a target="_blank" rel="noopener">Abrir página</a></p>';
+      el.querySelector("h2").textContent = c.nome;
+      el.querySelector("a").href = c.url;
+      grid.appendChild(el);
+    });
+    document.getElementById("total").textContent = brl(tot);
+    document.getElementById("meta").textContent = "de uma meta somada de " + brl(meta);
+    document.getElementById("status").textContent = ultima ? "Última leitura: " + new Date(ultima).toLocaleString("pt-BR") : "";
+  } catch (e) {
+    document.getElementById("status").textContent = "Não foi possível carregar os dados.";
+  }
+}
+carregar();
+setInterval(carregar, 60000);
+</script>
+</body>
+</html>
