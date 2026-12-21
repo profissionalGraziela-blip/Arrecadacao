@@ -1,5 +1,28 @@
-{"campanhas":[
-{"id":"maria","nome":"Sonho da Maria","url":"https://makeawishbr.donorsupport.co/page/FUNMGZYRJVT","arrecadado":454.7,"meta":8000,"atualizado":null},
-{"id":"pedro","nome":"O sonho do Pedro","url":"https://makeawishbr.donorsupport.co/page/FUNKYTWYWAN","arrecadado":297.2,"meta":8000,"atualizado":null},
-{"id":"emilly","nome":"Emilly V. C. S.","url":"https://makeawishbr.donorsupport.co/page/hap_emilly-v-c-s_o","arrecadado":404.9,"meta":8000,"atualizado":null}
-]}
+{
+  "campanhas": [
+    {
+      "id": "maria",
+      "nome": "Sonho da Maria",
+      "url": "https://makeawishbr.donorsupport.co/page/FUNMGZYRJVT",
+      "arrecadado": 566.7,
+      "meta": 8000.0,
+      "atualizado": "2026-12-21T18:45:14.884517Z"
+    },
+    {
+      "id": "pedro",
+      "nome": "O sonho do Pedro",
+      "url": "https://makeawishbr.donorsupport.co/page/FUNKYTWYWAN",
+      "arrecadado": 409.2,
+      "meta": 8000.0,
+      "atualizado": "2026-12-21T18:45:16.855218Z"
+    },
+    {
+      "id": "emilly",
+      "nome": "Emilly V. C. S.",
+      "url": "https://makeawishbr.donorsupport.co/page/hap_emilly-v-c-s_o",
+      "arrecadado": 449.4,
+      "meta": 8000.0,
+      "atualizado": "2026-12-21T18:45:19.754725Z"
+    }
+  ]
+}
